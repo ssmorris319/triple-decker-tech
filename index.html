@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Triple-Decker Tech</title>
+<meta name="description" content="Patient, in-home tech help for older adults and their families in Cambridge and Somerville.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column; a navy porch-light hero, then plain cream sections like rooms on each floor */
+:root {
+  --navy: #1E3A4C;
+  --navy-deep: #16303F;
+  --mustard: #F2B544;
+  --brick: #D9612E;
+  --cream: #F3EBDC;
+  --bg: #FBF8F2;
+  --surface: #FFFFFF;
+  --fg: #1C2A33;
+  --muted: #4D5E69;
+  --line: #E3DACA;
+  --accent: #B5481C;
+  --hero-bg: #1E3A4C;
+  --hero-fg: #F3EBDC;
+  --hero-muted: #D5DEE3;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12232E; --surface: #1A3040; --fg: #EDE6D8; --muted: #B9C6CE; --line: #2C4557; --accent: #F2B544;
+    --hero-bg: #0E1C25; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12232E; --surface: #1A3040; --fg: #EDE6D8; --muted: #B9C6CE; --line: #2C4557; --accent: #F2B544;
+  --hero-bg: #0E1C25; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+}
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; border-radius: 4px; }
+
+/* Hero */
+.hero {
+  background: var(--hero-bg); color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+}
+.hero .wrap {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 56px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 40px;
+}
+.hero svg { flex: 0 0 auto; width: 150px; height: auto; }
+.hero-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.03em; }
+.tagline { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: var(--mustard); }
+.hero .lede { color: var(--hero-muted); max-width: 52ch; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(243, 235, 220, 0.1); border: 1px solid rgba(243, 235, 220, 0.25);
+  border-radius: 999px; padding: 8px 8px 8px 18px; color: var(--hero-fg); font-weight: 600;
+}
+.chip a { color: inherit; text-decoration: none; }
+.chip button {
+  font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  background: var(--mustard); color: var(--navy-deep); border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px;
+}
+.joke { color: var(--hero-muted); font-size: 0.95rem; font-style: italic; }
+
+/* Sections */
+section { padding-block: 64px; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+.section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; max-width: 62ch; }
+.section-head p { color: var(--muted); }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; }
+.service { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.service p { color: var(--muted); }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+.plan {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.plan.flagship { border: 2px solid var(--mustard); }
+.plan .price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.plan .price small { font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.plan .tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.plan p { color: var(--muted); font-size: 0.95rem; }
+.fineprint { margin-top: 20px; color: var(--muted); font-size: 0.95rem; }
+
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 56px; align-items: start; }
+.two-col > * { min-width: 0; }
+.prose { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
+.promises { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.promises li { padding-left: 30px; position: relative; }
+.promises li::before {
+  content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 14px;
+  border-radius: 3px; background: var(--mustard);
+}
+.updated { color: var(--muted); font-size: 0.9rem; }
+
+footer { background: var(--hero-bg); color: var(--hero-muted); }
+footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; }
+footer strong { font-family: var(--font-display); color: var(--hero-fg); font-size: 1.2rem; }
+footer a { color: var(--mustard); }
+.social { color: var(--hero-muted); font-size: 0.95rem; }
+.social a, footer .links a { color: var(--mustard); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <svg viewBox="0 0 200 320" role="img" aria-label="Triple-Decker Tech logo: a three-story house sending a Wi-Fi signal">
+      <path d="M87.3 45.3 A18 18 0 0 1 112.7 45.3" fill="none" stroke="#F3EBDC" stroke-width="7" stroke-linecap="round"/>
+      <path d="M78.8 36.8 A30 30 0 0 1 121.2 36.8" fill="none" stroke="#F3EBDC" stroke-width="7" stroke-linecap="round"/>
+      <path d="M70.3 28.3 A42 42 0 0 1 129.7 28.3" fill="none" stroke="#F3EBDC" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="100" cy="57" r="5.5" fill="#F3EBDC"/>
+      <rect x="24" y="100" width="152" height="200" fill="#F2B544"/>
+      <rect x="12" y="78" width="176" height="8" rx="2" fill="#F3EBDC"/>
+      <rect x="18" y="86" width="164" height="16" fill="#D9612E"/>
+      <rect x="32" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="62" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="92" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="122" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="152" y="102" width="5" height="8" fill="#F3EBDC"/>
+      <rect x="30" y="110" width="12" height="190" fill="#D49A2E"/><rect x="42" y="110" width="52" height="190" fill="#F7CB6E"/><rect x="94" y="110" width="12" height="190" fill="#D49A2E"/>
+      <rect x="30" y="164" width="76" height="8" fill="#F3EBDC"/><rect x="30" y="230" width="76" height="8" fill="#F3EBDC"/><rect x="30" y="290" width="76" height="10" fill="#F3EBDC"/>
+      <rect x="34" y="118" width="5" height="40" fill="#16303F"/><rect x="52" y="118" width="32" height="40" rx="2" fill="#16303F"/><rect x="97" y="118" width="5" height="40" fill="#16303F"/>
+      <rect x="34" y="182" width="5" height="40" fill="#16303F"/><rect x="52" y="182" width="32" height="40" rx="2" fill="#FFF1BF"/><rect x="97" y="182" width="5" height="40" fill="#16303F"/>
+      <rect x="34" y="246" width="5" height="38" fill="#16303F"/><rect x="52" y="246" width="32" height="38" rx="2" fill="#16303F"/><rect x="97" y="246" width="5" height="38" fill="#16303F"/>
+      <rect x="128" y="118" width="26" height="40" rx="2" fill="#16303F"/><rect x="128" y="182" width="26" height="40" rx="2" fill="#16303F"/>
+      <polygon points="118,256 141,240 164,256" fill="#D9612E"/><rect x="120" y="256" width="42" height="5" fill="#F3EBDC"/><rect x="128" y="262" width="26" height="38" rx="2" fill="#16303F"/>
+      <rect x="8" y="300" width="184" height="6" rx="3" fill="#F3EBDC"/>
+    </svg>
+    <div class="hero-text">
+      <h1>Triple-Decker Tech</h1>
+      <p class="tagline">Tech help at your kitchen table.</p>
+      <p class="lede">Patient, in-home tech help for older adults and the families who worry about them. Cambridge and Somerville.</p>
+      <div class="contact-row">
+        <span class="chip"><a href="tel:+18572455161">(857) 245-5161</a><button type="button" id="copy-phone" data-copy="(857) 245-5161">Copy</button></span>
+        <span class="chip"><a href="mailto:tripledeckertech@gmail.com">tripledeckertech@gmail.com</a><button type="button" id="copy-email" data-copy="tripledeckertech@gmail.com">Copy</button></span>
+      </div>
+      <p class="social">Find Triple-Decker Tech on <a href="https://www.facebook.com/people/Triple-Decker-Tech/61596854831845/" target="_blank" rel="noopener">Facebook</a> and <a href="https://nextdoor.com/page/triple-decker-tech-cambridge-ma/" target="_blank" rel="noopener">Nextdoor</a>, where neighbors can leave recommendations.</p>
+      <p class="joke">Your router is not haunted. Your printer is, but I've made my peace with it.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What I help with</h2>
+        <p>I come to you, fix what's broken, and leave things simpler than I found them, with written notes so nothing depends on remembering what I said.</p>
+      </div>
+      <div class="services">
+        <div class="service"><h3>Wi-Fi and home networks</h3><p>Fewer dead zones, fewer mysteries, and a router that someone has actually set up.</p></div>
+        <div class="service"><h3>Phones, tablets and computers</h3><p>Setup, updates, cleanup, and plain-English walkthroughs at your pace.</p></div>
+        <div class="service"><h3>Shared calendars</h3><p>Appointments that show up for you and the family members who help, so nothing falls through the cracks.</p></div>
+        <div class="service"><h3>Passwords and scam protection</h3><p>A password manager you and a family member control, plus settings that make scammers' lives harder.</p></div>
+        <div class="service"><h3>Smart TVs and video calls</h3><p>Streaming, remotes, and a one-tap way to see the grandkids.</p></div>
+        <div class="service"><h3>Digital spring cleaning</h3><p>Photos sorted and backed up, old accounts and subscriptions closed, old devices wiped and recycled.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Visits and plans</h2>
+        <p>Flat prices for the common jobs, so you know the cost before I knock.</p>
+      </div>
+      <div class="plans">
+        <div class="plan flagship">
+          <span class="tag">Start here</span>
+          <h3>Home tech setup</h3>
+          <div class="price">$275 <small>flat</small></div>
+          <p>About three hours: network, devices, shared calendar, password manager and scam protections, plus a printed guide to how your house works.</p>
+        </div>
+        <div class="plan">
+          <span class="tag">Once a year</span>
+          <h3>Digital spring cleaning</h3>
+          <div class="price">$175 <small>flat</small></div>
+          <p>About two hours of photos, accounts, subscriptions and old devices.</p>
+        </div>
+        <div class="plan">
+          <span class="tag">Ongoing</span>
+          <h3>Keep-it-running plan</h3>
+          <div class="price">$75 <small>/ month</small></div>
+          <p>Questions by phone or text, plus up to an hour of help each month, remote or in person.</p>
+        </div>
+        <div class="plan">
+          <span class="tag">Anything else</span>
+          <h3>Hourly visit</h3>
+          <div class="price">$90 <small>/ hour</small></div>
+          <p>One-hour minimum. Good for a single fix or a new gadget.</p>
+        </div>
+      </div>
+      <p class="fineprint">No travel fee in Cambridge or Somerville. Month to month, cancel anytime.</p>
+      <p class="fineprint" style="margin-top: 6px;"><strong style="color: var(--fg);">Insured.</strong> Liability and professional coverage. Certificate of insurance available on request.</p>
+    </div>
+  </section>
+
+  <section id="families">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>For families out of state</h2>
+        <p>If you're the one fielding panicked FaceTime calls from two states away, I can be your person on the ground. I'll coordinate with you directly, send a short note after each visit, and set things up so you can help remotely when you need to.</p>
+      </div>
+      <div class="prose">
+        <h2>Who's coming over</h2>
+        <p>I'm Sam, a Cambridge local with a background in technology and years of work with nonprofits. I've been my own parents' tech support for a long time, which is where most of my systems come from. I'm patient, I explain as I go, and I never make anyone feel silly for asking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>How I handle your information</h2>
+        <p>You're letting me into your home and your devices. Here is exactly what that means.</p>
+        <p class="updated">Last updated December 2026</p>
+      </div>
+      <ul class="promises">
+        <li>I only access what's needed for the job you asked for.</li>
+        <li>I don't keep your passwords. I set up a password manager that you and a family member control.</li>
+        <li>I never access banking or make financial changes.</li>
+        <li>Any notes I keep are about your setup, like device models and settings, never your personal files. I'll delete them if you ask.</li>
+        <li>I don't share or sell anything, ever.</li>
+        <li>Questions about any of this? Call or email and I'll answer them. <a href="/privacy/">Read the full privacy policy</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Triple-Decker Tech</strong>
+    <span>(857) 245-5161 · <a href="mailto:tripledeckertech@gmail.com">tripledeckertech@gmail.com</a></span>
+    <span class="links"><a href="https://www.facebook.com/people/Triple-Decker-Tech/61596854831845/" target="_blank" rel="noopener">Facebook</a> · <a href="https://nextdoor.com/page/triple-decker-tech-cambridge-ma/" target="_blank" rel="noopener">Nextdoor</a> · <a href="/privacy/">Privacy</a></span>
+    <span>Cambridge &amp; Somerville, MA · Insured</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = btn.getAttribute("data-copy");
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1800); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { selectText(btn); });
+    } catch (e) { selectText(btn); }
+  });
+});
+function selectText(btn) {
+  var link = btn.parentNode.querySelector("a");
+  if (!link) return;
+  var range = document.createRange();
+  range.selectNodeContents(link);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+</script>
+
+</body>
+</html>

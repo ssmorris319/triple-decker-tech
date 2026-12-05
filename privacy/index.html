@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Privacy · Triple-Decker Tech</title>
+<meta name="description" content="How Triple-Decker Tech handles your information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column; a navy porch-light hero, then plain cream sections like rooms on each floor */
+:root {
+  --navy: #1E3A4C;
+  --navy-deep: #16303F;
+  --mustard: #F2B544;
+  --brick: #D9612E;
+  --cream: #F3EBDC;
+  --bg: #FBF8F2;
+  --surface: #FFFFFF;
+  --fg: #1C2A33;
+  --muted: #4D5E69;
+  --line: #E3DACA;
+  --accent: #B5481C;
+  --hero-bg: #1E3A4C;
+  --hero-fg: #F3EBDC;
+  --hero-muted: #D5DEE3;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12232E; --surface: #1A3040; --fg: #EDE6D8; --muted: #B9C6CE; --line: #2C4557; --accent: #F2B544;
+    --hero-bg: #0E1C25; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12232E; --surface: #1A3040; --fg: #EDE6D8; --muted: #B9C6CE; --line: #2C4557; --accent: #F2B544;
+  --hero-bg: #0E1C25; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+}
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; border-radius: 4px; }
+
+/* Hero */
+.hero {
+  background: var(--hero-bg); color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+}
+.hero .wrap {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 56px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 40px;
+}
+.hero svg { flex: 0 0 auto; width: 150px; height: auto; }
+.hero-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.03em; }
+.tagline { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: var(--mustard); }
+.hero .lede { color: var(--hero-muted); max-width: 52ch; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(243, 235, 220, 0.1); border: 1px solid rgba(243, 235, 220, 0.25);
+  border-radius: 999px; padding: 8px 8px 8px 18px; color: var(--hero-fg); font-weight: 600;
+}
+.chip a { color: inherit; text-decoration: none; }
+.chip button {
+  font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  background: var(--mustard); color: var(--navy-deep); border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px;
+}
+.joke { color: var(--hero-muted); font-size: 0.95rem; font-style: italic; }
+
+/* Sections */
+section { padding-block: 64px; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+.section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; max-width: 62ch; }
+.section-head p { color: var(--muted); }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; }
+.service { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.service p { color: var(--muted); }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+.plan {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.plan.flagship { border: 2px solid var(--mustard); }
+.plan .price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.plan .price small { font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.plan .tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.plan p { color: var(--muted); font-size: 0.95rem; }
+.fineprint { margin-top: 20px; color: var(--muted); font-size: 0.95rem; }
+
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 56px; align-items: start; }
+.two-col > * { min-width: 0; }
+.prose { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
+.promises { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.promises li { padding-left: 30px; position: relative; }
+.promises li::before {
+  content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 14px;
+  border-radius: 3px; background: var(--mustard);
+}
+.updated { color: var(--muted); font-size: 0.9rem; }
+
+footer { background: var(--hero-bg); color: var(--hero-muted); }
+footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; }
+footer strong { font-family: var(--font-display); color: var(--hero-fg); font-size: 1.2rem; }
+footer a { color: var(--mustard); }
+.social { color: var(--hero-muted); font-size: 0.95rem; }
+.social a, footer .links a { color: var(--mustard); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<style>
+.mini-hero .wrap { padding-top: calc(env(safe-area-inset-top, 0px) + 32px); padding-bottom: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.mini-hero svg { width: 56px; height: auto; }
+.mini-hero a.home { color: var(--hero-fg); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; }
+.mini-hero .tagline { font-size: 1.05rem; }
+.policy { padding-block: 56px; }
+.policy .prose h2 { margin-top: 12px; font-size: 1.4rem; }
+</style>
+</head>
+<body>
+<header class="hero mini-hero">
+  <div class="wrap">
+    <svg viewBox="0 0 200 320" role="img" aria-label="Triple-Decker Tech logo: a three-story house sending a Wi-Fi signal">
+      <path d="M87.3 45.3 A18 18 0 0 1 112.7 45.3" fill="none" stroke="#F3EBDC" stroke-width="7" stroke-linecap="round"/>
+      <path d="M78.8 36.8 A30 30 0 0 1 121.2 36.8" fill="none" stroke="#F3EBDC" stroke-width="7" stroke-linecap="round"/>
+      <path d="M70.3 28.3 A42 42 0 0 1 129.7 28.3" fill="none" stroke="#F3EBDC" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="100" cy="57" r="5.5" fill="#F3EBDC"/>
+      <rect x="24" y="100" width="152" height="200" fill="#F2B544"/>
+      <rect x="12" y="78" width="176" height="8" rx="2" fill="#F3EBDC"/>
+      <rect x="18" y="86" width="164" height="16" fill="#D9612E"/>
+      <rect x="32" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="62" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="92" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="122" y="102" width="5" height="8" fill="#F3EBDC"/><rect x="152" y="102" width="5" height="8" fill="#F3EBDC"/>
+      <rect x="30" y="110" width="12" height="190" fill="#D49A2E"/><rect x="42" y="110" width="52" height="190" fill="#F7CB6E"/><rect x="94" y="110" width="12" height="190" fill="#D49A2E"/>
+      <rect x="30" y="164" width="76" height="8" fill="#F3EBDC"/><rect x="30" y="230" width="76" height="8" fill="#F3EBDC"/><rect x="30" y="290" width="76" height="10" fill="#F3EBDC"/>
+      <rect x="34" y="118" width="5" height="40" fill="#16303F"/><rect x="52" y="118" width="32" height="40" rx="2" fill="#16303F"/><rect x="97" y="118" width="5" height="40" fill="#16303F"/>
+      <rect x="34" y="182" width="5" height="40" fill="#16303F"/><rect x="52" y="182" width="32" height="40" rx="2" fill="#FFF1BF"/><rect x="97" y="182" width="5" height="40" fill="#16303F"/>
+      <rect x="34" y="246" width="5" height="38" fill="#16303F"/><rect x="52" y="246" width="32" height="38" rx="2" fill="#16303F"/><rect x="97" y="246" width="5" height="38" fill="#16303F"/>
+      <rect x="128" y="118" width="26" height="40" rx="2" fill="#16303F"/><rect x="128" y="182" width="26" height="40" rx="2" fill="#16303F"/>
+      <polygon points="118,256 141,240 164,256" fill="#D9612E"/><rect x="120" y="256" width="42" height="5" fill="#F3EBDC"/><rect x="128" y="262" width="26" height="38" rx="2" fill="#16303F"/>
+      <rect x="8" y="300" width="184" height="6" rx="3" fill="#F3EBDC"/>
+    </svg>
+    <div><a class="home" href="/">Triple-Decker Tech</a><p class="tagline">Tech help at your kitchen table.</p></div>
+  </div>
+</header>
+<main class="policy">
+  <div class="wrap">
+    <div class="prose">
+      <h1 style="font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em;">How I handle your information</h1>
+      <p class="updated">Last updated December 2026</p>
+      <p>Triple-Decker Tech is a one-person, in-home tech help service in Cambridge and Somerville, Massachusetts, run by Sam Morris. You're letting me into your home and your devices, so here is exactly what that means.</p>
+      <h2>What I access</h2>
+      <p>I only access what's needed for the job you asked for. I never access banking or make financial changes.</p>
+      <h2>Passwords</h2>
+      <p>I don't keep your passwords. I set up a password manager that you and a family member control.</p>
+      <h2>What I keep</h2>
+      <p>To schedule and help you, I keep your name and contact details, plus notes about your setup, like device models and settings. I never keep copies of your personal files. If you ask, I'll delete everything I have about you.</p>
+      <h2>Sharing</h2>
+      <p>I don't share or sell your information, ever. If a family member coordinates your visits, I only share updates with the people you tell me to.</p>
+      <h2>This website and Facebook</h2>
+      <p>This website doesn't use tracking cookies or collect anything about visitors. If you message Triple-Decker Tech through Facebook or Nextdoor, I use what you send only to reply to you.</p>
+      <h2>Questions</h2>
+      <p>Call (857) 245-5161 or email <a href="mailto:tripledeckertech@gmail.com">tripledeckertech@gmail.com</a>, and I'll answer them.</p>
+      <p><a href="/">Back to the home page</a></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>Triple-Decker Tech</strong>
+    <span>(857) 245-5161 · <a href="mailto:tripledeckertech@gmail.com">tripledeckertech@gmail.com</a></span>
+    <span class="links"><a href="https://www.facebook.com/people/Triple-Decker-Tech/61596854831845/" target="_blank" rel="noopener">Facebook</a> · <a href="https://nextdoor.com/page/triple-decker-tech-cambridge-ma/" target="_blank" rel="noopener">Nextdoor</a> · <a href="/">Home</a></span>
+    <span>Cambridge &amp; Somerville, MA · Insured</span>
+  </div>
+</footer>
+</body>
+</html>
